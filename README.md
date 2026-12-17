@@ -1,5 +1,7 @@
 # Code supplement — choosing the exponent of a fractional power basis in adaptive robust regression
 
+[![Lean](https://github.com/SZabolotnii/Ku-Clipped-Hybrid-PMM-code-supplement/actions/workflows/lean.yml/badge.svg)](https://github.com/SZabolotnii/Ku-Clipped-Hybrid-PMM-code-supplement/actions/workflows/lean.yml)
+
 Scripts, stored Monte Carlo replications and the Lean project behind the article
 "Choosing the exponent of a fractional power basis in adaptive robust regression"
 and its online supplement (Appendices A–G).
