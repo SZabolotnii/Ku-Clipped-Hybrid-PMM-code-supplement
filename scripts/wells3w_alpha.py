@@ -4,10 +4,13 @@ population  J(alpha) = b'F^{-1}b of the four-function basis (tau = bisquare psi)
             quadrature with the exact score, as a share of the Fisher information I. Laws of Table 1 and
             the kernel-smoothed cycle errors of four wells at three bandwidths. HL6 = six half-line powers
             tau_+^{p_i(a)}, tau_-^{p_i(c)}, i = 1..3, the size of Newey's bases.
+records     uncertainty of the gain from the choice of records: bootstrap of whole records, and an honest
+            gain, with alpha chosen on a random half of the records and evaluated on the other half.
 optimism    the variance promised by the in-sample criterion against the realised slope MSE.
 
 Usage:
   wells3w_alpha.py population <out_dir>
+  wells3w_alpha.py records <out_dir> <well: 02, 04, 05 or 10> <bandwidth factor>
   wells3w_alpha.py optimism <out_dir> <law: Gauss, Laplace, 02, 04, 05 or 10> <N>
 """
 
@@ -76,7 +79,7 @@ def table1_laws():
     }
 
 
-def efficiencies(x, f, d):
+def efficiencies(x, f, d, half_lines=True):
     w = np.gradient(x)
     w[[0, -1]] /= 2
     mass = (f * w).sum()
@@ -111,7 +114,7 @@ def efficiencies(x, f, d):
         )
     )
     J = np.array([basis(a) for a in FINE])
-    H = np.array([[half6(a, c) for c in GRID] for a in GRID])
+    H = np.array([[half6(a, c) for c in GRID] for a in GRID]) if half_lines else np.full((1, 1), np.nan)
     var = m @ (x - m @ x) ** 2 / s**2
     return dict(
         ols=1 / (var * info),
@@ -120,6 +123,7 @@ def efficiencies(x, f, d):
         zero=J[0],
         best=J.max(),
         alpha=FINE[J.argmax()],
+        curve=J,
         NwT6=share(transformed(u, 6)[0]),
         NwW6=share(weighted(u, 6)[0]),
         half_same=H.diagonal().max(),
@@ -146,6 +150,28 @@ def population(out):
             + f"{e['alpha']:7.2f}{100 * (e['best'] / e['one'] - 1):7.2f}%{100 * (e['best'] / e['zero'] - 1):7.2f}%"
             + f"{e['NwT6']:7.3f}{e['NwW6']:7.3f}{e['half_same']:9.3f}{e['half']:9.3f}"
         )
+
+
+def records(out, well, factor, B=200):
+    z, q = np.load(os.path.join(out, "cycle_errors.npz")), float(factor)
+    key = f"WELL-000{well}_0.4"
+    rec = np.split(z[key], np.cumsum(z[key + "_len"])[:-1])
+    rng = np.random.default_rng([20261234, int(well)])
+    law = lambda idx: efficiencies(*kde(np.concatenate([rec[i] for i in idx]), q), half_lines=False)
+    boot, honest = [], []
+    for _ in range(B):
+        e = law(rng.integers(0, len(rec), len(rec)))
+        boot.append((e["best"] / e["one"], e["one"] / e["M"], e["best"] / e["NwT6"], e["best"] / e["NwW6"]))
+        p = rng.permutation(len(rec))
+        train, test = law(p[: len(rec) // 2]), law(p[len(rec) // 2 :])
+        honest.append(test["curve"][train["curve"].argmax()] / test["one"])
+    lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+    names = ("best/a=1", "a=1/M", "best/NwT6", "best/NwW6")
+    print(
+        f"{well} bw {q:g} records {len(rec)}  "
+        + "  ".join(f"{k} [{a:.3f}, {b:.3f}]" for k, a, b in zip(names, lo, hi))
+        + f"  honest gain: mean {100 * (np.mean(honest) - 1):+.2f}%, positive in {100 * np.mean(np.array(honest) > 1):.0f}% of splits"
+    )
 
 
 def optimism(out, law, n, R=2000):
@@ -181,4 +207,4 @@ def optimism(out, law, n, R=2000):
 
 
 if __name__ == "__main__":
-    {"population": population, "optimism": optimism}[sys.argv[1]](*sys.argv[2:])
+    {"population": population, "records": records, "optimism": optimism}[sys.argv[1]](*sys.argv[2:])

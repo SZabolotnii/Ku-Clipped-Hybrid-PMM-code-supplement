@@ -1,0 +1,10 @@
+Ratios of information J (above 1 = the first is better): 95 % interval of the bootstrap over whole records, threshold 0.4.
+best/a=1 cannot fall below 1; the honest gain can: alpha from one half of the records, J ratio to a=1 on the other half.
+02 bw 0.5 records 92  best/a=1 [1.000, 1.379]  a=1/M [1.186, 3.420]  best/NwT6 [0.655, 1.184]  best/NwW6 [0.677, 1.638]  honest gain: mean -2.92%, positive in 12% of splits
+02 bw 1 records 92  best/a=1 [1.000, 1.084]  a=1/M [1.179, 2.470]  best/NwT6 [0.701, 1.009]  best/NwW6 [0.730, 1.122]  honest gain: mean -1.86%, positive in 6% of splits
+04 bw 0.5 records 43  best/a=1 [1.000, 1.142]  a=1/M [1.036, 1.792]  best/NwT6 [0.767, 1.131]  best/NwW6 [0.724, 1.066]  honest gain: mean +0.24%, positive in 39% of splits
+04 bw 1 records 43  best/a=1 [1.000, 1.025]  a=1/M [1.026, 1.675]  best/NwT6 [0.763, 1.025]  best/NwW6 [0.725, 0.991]  honest gain: mean -0.29%, positive in 18% of splits
+05 bw 0.5 records 38  best/a=1 [1.000, 1.407]  a=1/M [1.218, 3.734]  best/NwT6 [0.732, 1.512]  best/NwW6 [0.692, 1.796]  honest gain: mean +2.37%, positive in 54% of splits
+05 bw 1 records 38  best/a=1 [1.000, 1.052]  a=1/M [1.116, 2.259]  best/NwT6 [0.799, 1.160]  best/NwW6 [0.748, 1.164]  honest gain: mean -0.32%, positive in 29% of splits
+10 bw 0.5 records 82  best/a=1 [1.000, 1.001]  a=1/M [1.311, 1.749]  best/NwT6 [0.614, 0.756]  best/NwW6 [0.615, 0.800]  honest gain: mean -0.29%, positive in 0% of splits
+10 bw 1 records 82  best/a=1 [1.000, 1.000]  a=1/M [1.254, 1.523]  best/NwT6 [0.666, 0.781]  best/NwW6 [0.671, 0.801]  honest gain: mean +0.00%, positive in 0% of splits
