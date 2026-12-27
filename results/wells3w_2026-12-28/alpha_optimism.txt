@@ -1,0 +1,12 @@
+02         500  selected / a=1: promised 0.997, realised 1.006 (0.002);  criterion / MSE of the selected 0.999
+02        2000  selected / a=1: promised 0.999, realised 1.000 (0.001);  criterion / MSE of the selected 1.078
+04         500  selected / a=1: promised 0.989, realised 1.002 (0.003);  criterion / MSE of the selected 0.920
+04        2000  selected / a=1: promised 0.991, realised 1.003 (0.002);  criterion / MSE of the selected 0.973
+05         500  selected / a=1: promised 0.993, realised 0.997 (0.002);  criterion / MSE of the selected 0.987
+05        2000  selected / a=1: promised 0.989, realised 0.985 (0.002);  criterion / MSE of the selected 1.046
+10         500  selected / a=1: promised 0.998, realised 1.007 (0.001);  criterion / MSE of the selected 0.972
+10        2000  selected / a=1: promised 1.000, realised 1.001 (0.000);  criterion / MSE of the selected 1.029
+Gauss      500  selected / a=1: promised 0.993, realised 1.006 (0.002);  criterion / MSE of the selected 0.917
+Gauss     2000  selected / a=1: promised 0.996, realised 1.007 (0.001);  criterion / MSE of the selected 0.978
+Laplace    500  selected / a=1: promised 0.993, realised 1.006 (0.002);  criterion / MSE of the selected 0.955
+Laplace   2000  selected / a=1: promised 0.992, realised 0.991 (0.002);  criterion / MSE of the selected 1.035

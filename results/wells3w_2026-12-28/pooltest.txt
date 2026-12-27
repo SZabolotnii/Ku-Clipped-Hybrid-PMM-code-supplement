@@ -1,0 +1,6 @@
+Smoothed law of WELL-00005 as the truth, N = 2000; ratio of slope MSE, selected exponent / other arm
+other arm                     M      a=1     NwT6     NwW6
+errors from the law       0.740    0.990    1.031    1.017
+12 pools of 713: mean     0.707    0.986    1.020    1.034
+  smallest                0.506    0.842    0.758    0.741
+  largest                 0.809    1.016    1.147    1.233
