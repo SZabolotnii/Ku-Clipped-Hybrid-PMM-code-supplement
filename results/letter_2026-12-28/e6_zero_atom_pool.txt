@@ -1,0 +1,7 @@
+residuals 21665, exact zeros 316 (share 0.0146)
+smoothing bandwidth of nozero_s: 0.1258
+density near zero, share of |e| < w over 2w:
+  w = 0.02: raw 0.779, nozero 0.420
+  w = 0.05: raw 0.562, nozero 0.423
+  w = 0.10: raw 0.466, nozero 0.399
+  w = 0.20: raw 0.427, nozero 0.397

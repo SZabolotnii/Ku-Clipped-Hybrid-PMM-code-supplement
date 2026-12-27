@@ -4,6 +4,7 @@ Usage (from the track root):  python paper/make_supplement.py
 
 Reads   results/letter_2026-11-13/e7_per_rep/, e5_per_rep/     (per-replication arrays)
         results/letter_2026-11-15/                              (E6: real barometer noise)
+        results/letter_2026-12-28/                              (E6 control: zeros removed)
         results/letter_2026-11-13/*.txt, selector/*.txt        (printed tables of earlier runs)
         results/letter_2026-11-12/*.txt, results/generating_2026-11-12/*.txt
 Writes  paper/supplement/tables/*.tex
@@ -29,6 +30,7 @@ E7 = os.path.join(RES, "letter_2026-11-13", "e7_per_rep")
 E5 = os.path.join(RES, "letter_2026-11-13", "e5_per_rep")
 SEL = os.path.join(RES, "letter_2026-11-13", "selector")
 E6 = os.path.join(RES, "letter_2026-11-15")
+E6Z = os.path.join(RES, "letter_2026-12-28")
 OUT = os.path.join(ROOT, "paper", "supplement", "tables")
 
 FIXED = slice(K0, K0 + len(GRID))
@@ -412,6 +414,23 @@ def e6_table():
           f"excess kurtosis {((pool - mu) ** 4).mean() / sd ** 4 - 3:.1f}, share |e|>5 {np.mean(np.abs(pool) > 5):.3f}")
 
 
+def e6_control_table():
+    """E6 with the exact zeros of the pool removed (scripts/e6_zero_atom.py)."""
+    names = {"raw": "as processed", "nozero": "zeros removed", "nozero_s": "removed, smoothed"}
+    rows = []
+    for n in (500, 2000, 8000):
+        for arm, label in names.items():
+            res = np.load(os.path.join(E6Z, f"za_{arm}_{n}_2000.npy"))
+            pr = [ratio_se(res[:, IA], res[:, j]) for j in (IM, I1, IT, IW)]
+            rows.append(f"{n if arm == 'raw' else ''} & {label} & {res[:, IAL].mean():.2f} & "
+                        + " & ".join(f"{v:.3f} ({s:.3f})" for v, s in pr) + r" \\")
+        if n != 8000:
+            rows.append(r"\addlinespace")
+    write("e6_control.tex", rel(E6Z), tabular(
+        "llccccc",
+        [r"$N$ & Pool & mean $\hat a$ & M & $a=1$ & Newey transf. & Newey weighted \\"], rows))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     e7_tables(load_e7())
@@ -421,4 +440,5 @@ if __name__ == "__main__":
     baseline_tables()
     e5_table()
     e6_table()
+    e6_control_table()
     print("tables:", sorted(os.listdir(OUT)))

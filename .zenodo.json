@@ -1,7 +1,7 @@
 {
-  "title": "Code and stored results: choosing the exponent of a fractional power basis in adaptive robust regression",
+  "title": "Code and stored results: adaptive robust regression with a fixed-dimension fractional power basis",
   "upload_type": "software",
-  "description": "<p>Python and R scripts, stored Monte Carlo replications and a Lean 4 project behind the article <em>Choosing the exponent of a fractional power basis in adaptive robust regression</em> (S. Zabolotnii) and its online supplement.</p><p>The estimator is a one-step regression estimator on a four-column fractional power basis of a robust generating element, whose exponent is chosen on a finite grid by the estimated asymptotic variance. <code>paper/make_tables.py</code> and <code>paper/make_supplement.py</code> regenerate every table of the article and the supplement from the stored results without new simulation. The Lean project machine-checks the deterministic steps of the selection theorem.</p><p>Version 1.1.0 adds E6, which resamples regression errors from real barometer-minus-GPS residuals of the RflyMAD dataset (Le et al., 2025). The residuals themselves are not included: RflyMAD is licensed for non-commercial use only.</p>",
+  "description": "<p>Python and R scripts, stored Monte Carlo replications and a Lean 4 project behind the article <em>Adaptive robust regression with a fixed-dimension fractional power basis</em> (S. Zabolotnii) and its online supplement.</p><p>The estimator is a one-step regression estimator on a four-column fractional power basis of a robust generating element, whose exponent is chosen on a finite grid by the estimated asymptotic variance. <code>paper/make_tables.py</code> and <code>paper/make_supplement.py</code> regenerate every table of the article and the supplement from the stored results without new simulation. The Lean project machine-checks the deterministic steps of the selection theorem.</p><p>Version 1.1.0 adds E6, which resamples regression errors from real barometer-minus-GPS residuals of the RflyMAD dataset (Le et al., 2025). The residuals themselves are not included: RflyMAD is licensed for non-commercial use only.</p><p>Version 1.2.0 corrects E6: the gain reported with version 1.1.0 was an artefact of exact zeros left by the moving-median detrending, and it disappears when they are removed. It also adds an exploratory run on oscillation cycles of oil wells (Petrobras 3W dataset, CC BY 4.0), which is not part of the article.</p>",
   "creators": [
     {
       "name": "Zabolotnii, Serhii",
@@ -20,13 +20,19 @@
     "Monte Carlo",
     "Lean 4"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "related_identifiers": [
     {
       "identifier": "10.1177/02783649241305153",
       "relation": "references",
       "scheme": "doi",
       "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.1016/j.petrol.2019.106223",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
     }
   ]
 }

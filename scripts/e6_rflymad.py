@@ -1,5 +1,8 @@
 """E6: the E7 arms with errors drawn from real barometer-minus-GPS residuals (RflyMAD).
 
+CORRECTION, 2026-12-28: the pool built here has 316 exact zeros, an artefact of the moving median,
+and the gain of the selected exponent disappears without them. See e6_zero_atom.py.
+
 Plan registered in Spec.md §9 (2026-11-15) before the run.
 
 Errors: the baro - GPS residual of 50 real no-fault RflyMAD flights (Le et al. 2025,
