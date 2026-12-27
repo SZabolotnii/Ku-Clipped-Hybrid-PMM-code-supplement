@@ -1,0 +1,12 @@
+WELL-00002 prominence 0.2: records 101, cycles 3098, skewness 1.66, excess kurtosis 6.44, lag-1 within records 0.03
+WELL-00002 prominence 0.4: records 92, cycles 2655, skewness 1.47, excess kurtosis 3.84, lag-1 within records 0.04
+WELL-00002 prominence 0.6: records 77, cycles 1536, skewness 1.62, excess kurtosis 7.43, lag-1 within records -0.03
+WELL-00004 prominence 0.2: records 43, cycles 1775, skewness 0.49, excess kurtosis -0.82, lag-1 within records -0.44
+WELL-00004 prominence 0.4: records 43, cycles 1104, skewness -0.45, excess kurtosis 1.76, lag-1 within records -0.15
+WELL-00004 prominence 0.6: records 43, cycles 1003, skewness 0.00, excess kurtosis 1.12, lag-1 within records 0.02
+WELL-00005 prominence 0.2: records 38, cycles 750, skewness -0.04, excess kurtosis 3.21, lag-1 within records 0.23
+WELL-00005 prominence 0.4: records 38, cycles 713, skewness 0.44, excess kurtosis 3.93, lag-1 within records 0.22
+WELL-00005 prominence 0.6: records 38, cycles 684, skewness 0.37, excess kurtosis 1.88, lag-1 within records 0.22
+WELL-00010 prominence 0.2: records 83, cycles 3291, skewness 0.44, excess kurtosis 0.58, lag-1 within records 0.05
+WELL-00010 prominence 0.4: records 82, cycles 2359, skewness 0.38, excess kurtosis 2.12, lag-1 within records 0.29
+WELL-00010 prominence 0.6: records 80, cycles 1919, skewness 0.24, excess kurtosis 1.39, lag-1 within records 0.42

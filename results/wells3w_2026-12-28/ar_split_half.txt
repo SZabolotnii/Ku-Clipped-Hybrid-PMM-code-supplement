@@ -1,0 +1,8 @@
+AR(5) of the 15 s pressure series: disagreement of coefficients between the two halves of a record, median ratio [95 % bootstrap by record]
+all        n=333  Hub/OLS 0.94 [0.89, 1.00]  M/OLS 1.07 [0.96, 1.14]  adapt/OLS 1.06 [0.94, 1.16]  adaptH/OLS 1.06 [0.98, 1.13]  adapt/M 0.99 [0.95, 1.01]
+WELL-00001 n= 36  Hub/OLS 0.60 [0.22, 1.16]  M/OLS 0.22 [0.11, 1.42]  adapt/OLS 0.16 [0.06, 1.25]  adaptH/OLS 0.45 [0.17, 0.93]  adapt/M 1.00 [0.97, 1.00]
+WELL-00002 n=102  Hub/OLS 0.57 [0.49, 0.77]  M/OLS 0.40 [0.29, 0.73]  adapt/OLS 0.35 [0.18, 0.68]  adaptH/OLS 0.80 [0.59, 1.09]  adapt/M 0.84 [0.72, 0.89]
+WELL-00004 n= 43  Hub/OLS 1.02 [0.95, 1.09]  M/OLS 1.07 [0.97, 1.14]  adapt/OLS 1.11 [1.01, 1.45]  adaptH/OLS 1.09 [0.99, 1.27]  adapt/M 1.13 [1.04, 1.27]
+WELL-00005 n= 38  Hub/OLS 0.79 [0.62, 1.01]  M/OLS 0.91 [0.50, 1.34]  adapt/OLS 1.06 [0.68, 1.29]  adaptH/OLS 0.86 [0.67, 1.27]  adapt/M 0.97 [0.82, 1.10]
+WELL-00010 n= 83  Hub/OLS 1.18 [1.09, 1.28]  M/OLS 1.74 [1.53, 1.96]  adapt/OLS 1.84 [1.66, 2.15]  adaptH/OLS 1.26 [1.13, 1.51]  adapt/M 1.04 [1.00, 1.11]
+WELL-00014 n= 21  Hub/OLS 1.00 [0.90, 1.18]  M/OLS 0.96 [0.90, 1.14]  adapt/OLS 1.05 [0.94, 1.15]  adaptH/OLS 1.06 [0.91, 1.33]  adapt/M 1.03 [0.86, 1.25]

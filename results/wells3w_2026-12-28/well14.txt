@@ -1,0 +1,13 @@
+WELL-00014, class 3: 99 cycles in 31 records; gas-lift rate 0.93..1.65 m3/s; slope of period (min per m3/s), bootstrap by record
+  QGL        residual skewness -1.12, excess kurtosis 1.95, lag-1 0.75
+    OLS       -61.3  sd  12.1  95 % [-81.6, -35.5]
+    Hub       -69.8  sd  12.8  95 % [-90.6, -41.8]
+    M         -70.2  sd  13.8  95 % [-99.8, -41.0]
+    adapt     -63.1  sd  16.0  95 % [-105.6, -40.7]
+    adaptH    -61.3  sd  14.2  95 % [-95.5, -40.3]
+  QGL + CKP  residual skewness -0.58, excess kurtosis 2.12, lag-1 0.73
+    OLS       -49.6  sd  12.2  95 % [-72.5, -23.7]
+    Hub       -54.6  sd  12.8  95 % [-79.9, -28.3]
+    M         -56.9  sd  14.1  95 % [-90.2, -33.0]
+    adapt     -49.7  sd  16.1  95 % [-95.9, -31.2]
+    adaptH    -46.9  sd  14.0  95 % [-82.5, -28.9]

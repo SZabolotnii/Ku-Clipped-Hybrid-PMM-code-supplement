@@ -1,0 +1,7 @@
+One step from Huber, tau = Huber psi, alpha = 0, block design, prominence 0.4, N = 200, 1000 replicates
+denominator: J = b'F^{-1}b (used everywhere above) or D = symmetric difference of the fitted psi, half-width 0.5 MAD n^{-1/5}
+well         MSE J / Hub  MSE D / Hub   max J   max D  D/J < 0.2   (max = largest |slope| / RMS slope of Hub)
+WELL-00002          0.86         5.88     4.0    50.0      0.028
+WELL-00004          0.98         0.97     3.7     3.9      0.000
+WELL-00005          0.81         0.81     3.7     4.3      0.001
+WELL-00010          0.90         0.90     4.1     4.1      0.000
