@@ -1,0 +1,34 @@
+# Pilot: a second, independent proof checker (nanoda) re-checks the theorems.
+# lean.yml stays the gate. Here the verdict is advisory: a theorem that is not certified
+# shows in the job summary and does not fail the run. Lean 4.26 is the oldest version
+# nanoda supports, and the other checkers of lean-certify do not cover it.
+name: Second checker
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+  pull_request:
+    paths:
+      - ".github/workflows/certify.yml"
+      - "Lean/**"
+      - "lean-toolchain"
+      - "lake-manifest.json"
+
+permissions:
+  contents: read
+
+jobs:
+  certify:
+    name: nanoda (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+      - uses: ANRGUSC/lean-certify@406b2fcb660b91aaf8b2d5c5df4358367e100052
+        with:
+          checkers: nanoda
+          mode: advisory
