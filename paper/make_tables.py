@@ -13,6 +13,7 @@ Nothing is simulated here.
 import glob
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -189,12 +190,24 @@ def write_ledger():
         with open(path) as f:
             sections[os.path.relpath(path, PAPER)] = f.read().splitlines()
 
-    def locate(raw, table):
-        for name, lines in sections.items():
-            if (name.startswith("tables")) != table:
+    # The simulation section first: it is where the numbers of the runs are quoted.
+    order = sorted(sections, key=lambda n: (not n.endswith("simulation.tex"), n))
+
+    def locate(raw, context):
+        """Line of the printed form: the row of the law in Table 1, else the first whole number that
+        matches (with its percent sign where the claim is a percentage; E5 after its own opening)."""
+        table = context.startswith("Table 1")
+        row = next((lab for li, lab in ROWS if context.startswith(f"Table 1, {LAW_NAME[li]},")), None)
+        pattern = re.compile(r"(?<![\d.])" + re.escape(raw) + (r"\\%" if "percent" in context else r"(?![\d]|\.\d)"))
+        for name in order:
+            if name.startswith("tables") != table:
                 continue
-            for k, line in enumerate(lines, 1):
-                if raw in line:
+            lines = sections[name]
+            start = 0
+            if "E5 cells" in context or "constant x 0.7" in context:
+                start = next((k for k, line in enumerate(lines) if "45 configurations" in line), len(lines))
+            for k, line in enumerate(lines[start:], start + 1):
+                if (not table or line.startswith(row + " &")) and pattern.search(line):
                     return name, k
         return None
 
@@ -202,7 +215,7 @@ def write_ledger():
            "generated: 2026-11-13", "claims:"]
     missing = 0
     for k, c in enumerate(claims):
-        loc = locate(c["raw"], c["context"].startswith("Table 1"))
+        loc = locate(c["raw"], c["context"])
         missing += loc is None
         out += [f"  - id: {k:08x}", f'    raw: "{c["raw"]}"', f"    value: {c['value']}",
                 f"    context_class: {'table-cell' if c['context'].startswith('Table 1') else 'narrative'}",

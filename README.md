@@ -19,6 +19,10 @@ the data processing. Do not cite the E6 results of v1.1.0 without this correctio
 (`results/wells3w_2026-12-28/`), which is not part of the article. The theorems, Table 1 and the other
 experiments are unchanged.
 
+Release v1.2.1 adds the uncertainty of the oil-well run over whole records (`scripts/wells3w_alpha.py`): a gain
+from selecting the exponent is not established there. It also corrects the line numbers that
+`paper/make_tables.py` writes to its ledger. No table of the article or of the supplement changes.
+
 Every table of the article and of the supplement is produced from the result files stored
 here; the two table scripts never rerun a simulation. Running them regenerates
 `paper/tables/table1.tex` and `paper/supplement/tables/*.tex`, and the output matches the
