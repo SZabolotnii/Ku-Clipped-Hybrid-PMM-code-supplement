@@ -1,0 +1,12 @@
+{
+  "seed": 20261231,
+  "python": "3.13.12 (main, Feb  3 2026, 17:53:27) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "numpy": "2.4.6",
+  "sha256": {
+    "cusp_selector.py": "3b2d51709e9b674a6c7051ac39cf664455c6406d56699ec4809ec5dc5eae7b49",
+    "cusp_validate.py": "ea8fb3df077bf0dee2079b58427a0b720f8fe3daf3caf5a4732c1dd0cdf2b6de",
+    "table1_mc.py": "1c5d7152b3b46ef7ae6a633627530687aa989754c732c094725cea3450d68f85",
+    "baselines_mc.py": "e581fe1bcdb2ee5da236d0778c0258007455c86abb096c6d33187b3b0eb69f31",
+    "cusp_ablation.py": "09abe3c0e04b31821b3784f55f8d2623e6fa338828dbfbb031b15c2d02e657c6"
+  }
+}

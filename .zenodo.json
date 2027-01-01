@@ -1,7 +1,7 @@
 {
-  "title": "Code and stored results: adaptive robust regression with a fixed-dimension fractional power basis",
+  "title": "Code and stored results: adaptive one-step regression with fractional power bases",
   "upload_type": "software",
-  "description": "<p>Python and R scripts, stored Monte Carlo replications and a Lean 4 project behind the article <em>Adaptive robust regression with a fixed-dimension fractional power basis</em> (S. Zabolotnii) and its online supplement.</p><p>The estimator is a one-step regression estimator on a four-column fractional power basis of a robust generating element, whose exponent is chosen on a finite grid by the estimated asymptotic variance. <code>paper/make_tables.py</code> and <code>paper/make_supplement.py</code> regenerate every table of the article and the supplement from the stored results without new simulation. The Lean project machine-checks the deterministic steps of the selection theorem.</p><p>Version 1.1.0 adds E6, which resamples regression errors from real barometer-minus-GPS residuals of the RflyMAD dataset (Le et al., 2025). The residuals themselves are not included: RflyMAD is licensed for non-commercial use only.</p><p>Version 1.2.0 corrects E6: the gain reported with version 1.1.0 was an artefact of exact zeros left by the moving-median detrending, and it disappears when they are removed. It also adds an exploratory run on oscillation cycles of oil wells (Petrobras 3W dataset, CC BY 4.0), which is not part of the article.</p><p>Version 1.2.1 adds the uncertainty of that exploratory run over whole records, which does not establish a gain from selecting the exponent, and corrects the line numbers in the ledger written by <code>paper/make_tables.py</code>. The tables of the article and the supplement are unchanged.</p>",
+  "description": "<p>Version 1.3.0 adds the folder <code>smoothing-bias</code>: Python code, stored simulation losses, an interval certificate and the table generator for the paper <em>Smoothing bias and efficiency loss in adaptive one-step regression with nonsmooth estimating functions</em> (S. Zabolotnii). All observations of that paper are simulated. The folder is self-contained; <code>paper/full/verify_full.py</code> recalculates the printed comparisons from the individual losses.</p><p>Python and R scripts, stored Monte Carlo replications and a Lean 4 project behind the article <em>Adaptive robust regression with a fixed-dimension fractional power basis</em> (S. Zabolotnii) and its online supplement.</p><p>The estimator is a one-step regression estimator on a four-column fractional power basis of a robust generating element, whose exponent is chosen on a finite grid by the estimated asymptotic variance. <code>paper/make_tables.py</code> and <code>paper/make_supplement.py</code> regenerate every table of the article and the supplement from the stored results without new simulation. The Lean project machine-checks the deterministic steps of the selection theorem.</p><p>Version 1.1.0 adds E6, which resamples regression errors from real barometer-minus-GPS residuals of the RflyMAD dataset (Le et al., 2025). The residuals themselves are not included: RflyMAD is licensed for non-commercial use only.</p><p>Version 1.2.0 corrects E6: the gain reported with version 1.1.0 was an artefact of exact zeros left by the moving-median detrending, and it disappears when they are removed. It also adds an exploratory run on oscillation cycles of oil wells (Petrobras 3W dataset, CC BY 4.0), which is not part of the article.</p><p>Version 1.2.1 adds the uncertainty of that exploratory run over whole records, which does not establish a gain from selecting the exponent, and corrects the line numbers in the ledger written by <code>paper/make_tables.py</code>. The tables of the article and the supplement are unchanged.</p>",
   "creators": [
     {
       "name": "Zabolotnii, Serhii",
@@ -18,9 +18,12 @@
     "fractional power basis",
     "M-estimation",
     "Monte Carlo",
-    "Lean 4"
+    "Lean 4",
+    "numerical differentiation",
+    "variance selection",
+    "adaptive regression"
   ],
-  "version": "1.2.1",
+  "version": "1.3.0",
   "related_identifiers": [
     {
       "identifier": "10.1177/02783649241305153",

@@ -1,0 +1,11 @@
+[PASS] e7: 45000 original choices matched, max abs diff 9.0048e-13.
+[PASS] e5: 90000 original choices matched, max abs diff 3.7813e-13.
+[PASS] large c=1.0: 132 printed values matched.
+[PASS] large c=0.2: 132 printed values matched.
+[PASS] replay: script checksums matched.
+[PASS] validation: script checksums matched.
+[PASS] fresh: 39 cells, 55000 replications, all rules finite.
+[PASS] e7: 27 cells, 45000 replications, all rules finite.
+[PASS] large: 12 cells, 7600 replications, all rules finite.
+[PASS] e5: 45 cells, 90000 replications, all rules finite.
+[RESULT] primary bounds met 7/7 (pointwise).

@@ -1,6 +1,17 @@
-# Code supplement — adaptive robust regression with a fixed-dimension fractional power basis
+# Code supplement — adaptive one-step regression with fractional power bases
 
 [![Lean](https://github.com/SZabolotnii/Ku-Clipped-Hybrid-PMM-code-supplement/actions/workflows/lean.yml/badge.svg)](https://github.com/SZabolotnii/Ku-Clipped-Hybrid-PMM-code-supplement/actions/workflows/lean.yml)
+
+This repository holds the code and the stored results of two papers by Serhii Zabolotnii.
+
+| Paper | Folder |
+|---|---|
+| "Smoothing bias and efficiency loss in adaptive one-step regression with nonsmooth estimating functions" | [`smoothing-bias/`](smoothing-bias/README.md), self-contained, with its own README, checksums and tests |
+| "Adaptive robust regression with a fixed-dimension fractional power basis" | the rest of the repository, described below |
+
+Release v1.3.0 adds `smoothing-bias/`. Nothing else changes in the results, the scripts or the Lean project.
+
+## Adaptive robust regression with a fixed-dimension fractional power basis
 
 Scripts, stored Monte Carlo replications and the Lean project behind the article
 "Adaptive robust regression with a fixed-dimension fractional power basis"
